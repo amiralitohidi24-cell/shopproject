@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}پنل مدیریت | SILVER SHOP{% endblock %}
+{% block content %}
+<div class="page-heading admin-heading"><div><div class="eyebrow">CONTROL CENTER</div><h1>پنل مدیریت</h1><p class="muted">مدیریت محصولات، کاربران و سفارش‌ها</p></div><a class="button outline" href="{{ url_for('admin_logout') }}">خروج از مدیریت</a></div>
+<section class="stats">
+  <div class="stat"><span>محصولات</span><strong>{{ products|length }}</strong></div>
+  <div class="stat"><span>کاربران</span><strong>{{ users|length }}</strong></div>
+  <div class="stat"><span>سفارش‌ها</span><strong>{{ orders|length }}</strong></div>
+</section>
+<section class="panel admin-section">
+  <div class="section-head"><div><div class="eyebrow">INVENTORY</div><h2>افزودن محصول</h2></div></div>
+  <form class="admin-add" method="post" action="{{ url_for('add_product') }}">
+    <input name="name" placeholder="نام محصول" required>
+    <input type="number" name="price" placeholder="قیمت (تومان)" min="1" required>
+    <input type="number" name="quantity" placeholder="موجودی" min="0" required>
+    <button class="button primary" type="submit">افزودن محصول</button>
+  </form>
+</section>
+<section class="panel admin-section">
+  <div class="section-head"><div><div class="eyebrow">PRODUCT MANAGEMENT</div><h2>مدیریت محصولات</h2></div></div>
+  <div class="table-wrap"><table><thead><tr><th>شناسه</th><th>نام</th><th>قیمت</th><th>موجودی</th><th>ویرایش</th><th>حذف</th></tr></thead><tbody>
+  {% for p in products %}<tr><td>{{ p.id }}</td><td class="strong">{{ p.name }}</td><td>{{ "{:,}".format(p.price) }}</td><td>{{ p.quantity }}</td>
+  <td><form class="inline-edit" method="post" action="{{ url_for('update_product', product_id=p.id) }}"><select name="field"><option value="name">نام</option><option value="price">قیمت</option><option value="quantity">موجودی</option></select><input name="value" placeholder="مقدار جدید" required><button class="text-button" type="submit">ثبت</button></form></td>
+  <td><form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" onsubmit="return confirm('این محصول حذف شود؟')"><button class="text-button danger" type="submit">حذف</button></form></td></tr>{% else %}<tr><td colspan="6">محصولی وجود ندارد.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="panel admin-section">
+  <div class="section-head"><div><div class="eyebrow">CUSTOMERS</div><h2>کاربران ثبت‌نام‌شده</h2></div></div>
+  <div class="user-list">{% for u in users %}<span>{{ u.username }}</span>{% else %}<span class="muted">هنوز کاربری ثبت‌نام نکرده است.</span>{% endfor %}</div>
+</section>
+<section class="panel admin-section">
+  <div class="section-head"><div><div class="eyebrow">TRANSACTIONS</div><h2>تاریخچه سفارش‌ها</h2></div></div>
+  {% for order in orders %}<div class="admin-order"><div><strong>{{ order.username }}</strong><span>{{ order.date|default('') }}</span></div>{% for p in order.products %}<p>{{ p.name }} — تعداد {{ p.quantity }} — {{ "{:,}".format(p.price * p.quantity) }} تومان</p>{% endfor %}<b>جمع: {{ "{:,}".format(order.total) }} تومان</b></div>{% else %}<p class="muted">هنوز سفارشی ثبت نشده است.</p>{% endfor %}
+</section>
+{% endblock %}

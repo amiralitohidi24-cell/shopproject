@@ -1,0 +1,6 @@
+[
+    {
+        "username": "admin",
+        "password": "scrypt:32768:8:1$1DApv1hO1sB0qrke$6a52d8941e67409bbf47e888c41ec43ef27b78c1980d3cc3e67f704981559acfe7edf22a0b9e9d328eb95eb21d81c8ec58a4eccba90aff74aaa593c68f85bb4a"
+    }
+]

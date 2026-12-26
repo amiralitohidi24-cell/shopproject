@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}تاریخچه خرید | SILVER SHOP{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ORDER ARCHIVE</div><h1>تاریخچه خریدهای من</h1></div>
+{% for order in orders %}
+<section class="panel order-card">
+  <div class="order-top"><span>سفارش ثبت‌شده</span><span>{{ order.date|default('') }}</span></div>
+  {% for product in order.products %}<div class="order-line"><span>{{ product.name }} × {{ product.quantity }}</span><strong>{{ "{:,}".format(product.price * product.quantity) }} تومان</strong></div>{% endfor %}
+  <div class="cart-total"><span>مبلغ سفارش</span><strong>{{ "{:,}".format(order.total) }} تومان</strong></div>
+</section>
+{% else %}<div class="panel empty">هنوز خریدی ثبت نکرده‌اید.</div>{% endfor %}
+{% endblock %}

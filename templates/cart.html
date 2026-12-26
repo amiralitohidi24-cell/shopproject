@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}سبد خرید | SILVER SHOP{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">YOUR SELECTION</div><h1>سبد خرید</h1><p class="muted">محصولات انتخاب‌شده را بررسی کنید.</p></div>
+<div class="panel">
+{% if items %}
+  <div class="table-wrap"><table><thead><tr><th>محصول</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th><th></th></tr></thead><tbody>
+  {% for item in items %}<tr><td class="strong">{{ item.name }}</td><td>{{ item.quantity }}</td><td>{{ "{:,}".format(item.price) }} تومان</td><td>{{ "{:,}".format(item.line_total) }} تومان</td><td><form method="post" action="{{ url_for('remove_from_cart', product_id=item.id) }}"><button class="text-button danger" type="submit">حذف</button></form></td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="cart-total"><span>مبلغ کل</span><strong>{{ "{:,}".format(total) }} <small>تومان</small></strong></div>
+  <form method="post" action="{{ url_for('checkout') }}" onsubmit="return confirm('خرید نهایی شود؟')"><button class="button primary" type="submit">تأیید و نهایی‌کردن خرید</button></form>
+{% else %}<div class="empty">سبد خرید شما خالی است.<a href="{{ url_for('home') }}">مشاهده محصولات</a></div>{% endif %}
+</div>
+{% endblock %}

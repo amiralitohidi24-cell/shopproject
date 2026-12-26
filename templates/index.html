@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}فروشگاه | SILVER SHOP{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"></div>
+    <h1>انتخابی هوشمند،<br><em>تجربه‌ای متفاوت.</em></h1>
+    <p>محصولات منتخب دیجیتال را با تجربه‌ای ساده و سریع تهیه کنید.</p>
+    <a class="button primary" href="#products">مشاهده محصولات <span>←</span></a>
+  </div>
+  <div class="hero-art"><div class="orb"></div><div class="art-label"></div><div class="art-word">SILVER<br>SHOP</div></div>
+</section>
+<section id="products" class="section-head">
+  <div><div class="eyebrow">OUR PRODUCTS</div><h2>محصولات فروشگاه</h2></div>
+  <span class="muted">{{ products|length }} محصول</span>
+</section>
+<section class="product-grid">
+{% for product in products %}
+  <article class="product-card">
+    <div class="product-visual"><span class="product-index">0{{ loop.index }}</span><div class="product-symbol">{% if 'laptop' in product.name|lower %}▱{% elif 'mouse' in product.name|lower %}◉{% else %}⌨{% endif %}</div></div>
+    <div class="product-info">
+      <h3>{{ product.name }}</h3>
+      <div class="product-meta"><span>{{ "{:,}".format(product.price) }} تومان</span><span class="{% if product.quantity == 0 %}out{% else %}stock{% endif %}">{% if product.quantity == 0 %}ناموجود{% else %}موجودی: {{ product.quantity }}{% endif %}</span></div>
+      {% if logged_in_user and product.quantity > 0 %}
+      <form class="buy-row" method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+        <input type="number" name="quantity" min="1" max="{{ product.quantity }}" value="1" aria-label="تعداد">
+        <button class="button dark" type="submit">افزودن به سبد</button>
+      </form>
+      {% elif not logged_in_user and product.quantity > 0 %}
+      <a class="button dark full" href="{{ url_for('login') }}">برای خرید وارد شوید</a>
+      {% else %}
+      <button class="button disabled full" disabled>اتمام موجودی</button>
+      {% endif %}
+    </div>
+  </article>
+{% else %}
+  <div class="empty">هنوز محصولی ثبت نشده است.</div>
+{% endfor %}
+</section>
+{% endblock %}
